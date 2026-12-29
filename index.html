@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Parking Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Smart Parking Management System</h1>
+    <p>Manage your parking easily</p>
+</header>
+
+<div class="container">
+
+    <h2>Vehicle Registration</h2>
+
+    <input type="text" id="owner"
+        placeholder="Owner Name">
+
+    <input type="text" id="vehicle"
+        placeholder="Vehicle Number">
+
+    <select id="type">
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+    </select>
+
+    <button onclick="registerVehicle()">
+        Register Vehicle
+    </button>
+
+    <h2>Parking Slots</h2>
+
+    <div id="slots" class="slots"></div>
+
+    <h2>Registered Vehicles</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Owner</th>
+                <th>Vehicle Number</th>
+                <th>Type</th>
+                <th>Slot</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="vehicleList"></tbody>
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
