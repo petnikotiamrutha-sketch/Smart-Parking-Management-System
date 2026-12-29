@@ -1,0 +1,59 @@
+
+CREATE DATABASE SmartParkingDB;
+USE SmartParkingDB;
+
+-- Customer Table
+CREATE TABLE Customer (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(15)
+);
+
+-- Vehicle Table
+CREATE TABLE Vehicle (
+    vehicle_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT,
+    vehicle_number VARCHAR(20) UNIQUE NOT NULL,
+    vehicle_type VARCHAR(30),
+    FOREIGN KEY (customer_id)
+    REFERENCES Customer(customer_id)
+);
+
+-- Parking Slot Table
+CREATE TABLE Parking_Slot (
+    slot_id INT AUTO_INCREMENT PRIMARY KEY,
+    slot_number VARCHAR(10) UNIQUE,
+    status VARCHAR(20) DEFAULT 'Available'
+);
+
+-- Parking Record Table
+CREATE TABLE Parking_Record (
+    record_id INT AUTO_INCREMENT PRIMARY KEY,
+    vehicle_id INT,
+    slot_id INT,
+    entry_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    exit_time DATETIME,
+    FOREIGN KEY (vehicle_id)
+    REFERENCES Vehicle(vehicle_id),
+    FOREIGN KEY (slot_id)
+    REFERENCES Parking_Slot(slot_id)
+);
+
+-- Payment Table
+CREATE TABLE Payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    record_id INT,
+    amount DECIMAL(10,2),
+    payment_status VARCHAR(20),
+    FOREIGN KEY (record_id)
+    REFERENCES Parking_Record(record_id)
+);
+
+-- Insert parking slots
+INSERT INTO Parking_Slot (slot_number) VALUES
+('A1'), ('A2'), ('A3'), ('A4'), ('A5'),
+('B1'), ('B2'), ('B3'), ('B4'), ('B5');
+
+-- View available slots
+SELECT * FROM Parking_Slot
+WHERE status = 'Available';
